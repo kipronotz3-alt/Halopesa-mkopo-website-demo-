@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HaloPesa Loan Enquiries | Demo</title>
+<meta name="description" content="Demonstration loan calculator and enquiry form in Tanzanian shillings.">
+<style>
+:root{--navy:#10243a;--teal:#087e75;--gold:#f4bd50;--ink:#1d2937;--muted:#667487;--bg:#f3f7fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:var(--navy);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:1.35rem;font-weight:800}.brand span{color:var(--gold)}nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:700}
+.hero{background:linear-gradient(115deg,#10243a,#087e75);color:white;padding:58px 6%}.hero-inner{max-width:1080px;margin:auto;display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:0 0 14px}.hero p{color:#e4f2f1;max-width:620px}
+.hero-card,.panel{background:white;color:var(--ink);border-radius:15px;padding:24px;box-shadow:0 5px 20px #10243a12}
+.hero-card strong{font-size:1.4rem;display:block}.hero-card small,.muted,.fine{color:var(--muted)}
+main{max-width:1080px;margin:34px auto;padding:0 18px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+h2{color:var(--navy);margin:0 0 5px}.muted{margin:0 0 15px}
+label{display:block;font-weight:700;margin:13px 0 6px;font-size:.94rem}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid #9ad9d3;border-color:var(--teal)}
+.result{background:#eaf6f4;border-radius:10px;padding:15px;margin:17px 0}.result strong{font-size:1.55rem;color:var(--teal)}
+.btn{border:0;border-radius:8px;padding:12px 18px;background:var(--gold);color:#172536;font-weight:800;cursor:pointer}
+.notice{background:#fff7e7;border-left:4px solid var(--gold);padding:12px;border-radius:6px;margin-top:14px;white-space:pre-wrap}
+.fine{font-size:.82rem}footer{margin-top:30px;background:var(--navy);color:#dce7ef;text-align:center;padding:25px 15px}
+@media(max-width:760px){header{flex-wrap:wrap}nav a{margin:0 12px 0 0}.hero{padding:42px 5%}.hero-inner,main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">HALO<span>PESA</span> LOANS</div><nav><a href="#calculator">Calculator</a><a href="#apply">Apply</a></nav></header>
+<section class="hero"><div class="hero-inner">
+<div><h1>Plan your borrowing with clarity.</h1><p>Estimate an example repayment in Tanzanian shillings and send a loan enquiry. Review all terms and charges before accepting any loan.</p><a class="btn" href="#calculator">Calculate repayment</a></div>
+<div class="hero-card"><strong>Simple estimates in TZS</strong><small>Explore an illustrative monthly repayment. This website is a demonstration and is not an official HaloPesa service or a loan offer.</small></div>
+</div></section>
+<main>
+<section class="panel" id="calculator">
+<h2>Loan calculator</h2><p class="muted">Enter an amount, annual interest rate and repayment period.</p>
+<label for="amount">Loan amount (TZS)</label><input id="amount" type="number" min="10000" max="100000000" step="1000" value="500000">
+<label for="rate">Annual interest rate (%)</label><input id="rate" type="number" min="0" max="100" step="0.1" value="12">
+<label for="months">Repayment period</label><select id="months"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="9">9 months</option><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option></select>
+<div class="result" aria-live="polite">Estimated monthly repayment<br><strong id="monthly">TZS 0</strong><div class="fine" id="total">Estimated total repayment: TZS 0</div></div>
+<p class="fine">Illustrative estimate using a fixed annual nominal rate and equal monthly instalments. Excludes fees, insurance, taxes and other charges. Actual lender terms may differ.</p>
+</section>
+<section class="panel" id="apply">
+<h2>Loan application enquiry</h2><p class="muted">Submit a basic enquiry to discuss possible loan terms.</p>
+<form id="application">
+<label for="name">Full name</label><input id="name" name="name" required maxlength="100" autocomplete="name" placeholder="Your full name">
+<label for="phone">Phone number</label><input id="phone" name="phone" type="tel" required maxlength="20" autocomplete="tel" placeholder="e.g. 07XX XXX XXX">
+<label for="requested">Amount requested (TZS)</label><input id="requested" name="requested" type="number" min="10000" max="100000000" required placeholder="e.g. 500000">
+<label for="purpose">Purpose of loan</label><select id="purpose" name="purpose" required><option value="">Select purpose</option><option>Business</option><option>Education</option><option>Emergency</option><option>Personal expenses</option><option>Other</option></select>
+<label for="period">Preferred repayment period</label><select id="period" name="period" required><option value="">Select period</option><option>3 months</option><option>6 months</option><option>9 months</option><option>12 months</option><option>18 months</option><option>24 months</option></select>
+<label><input type="checkbox" required style="width:auto;margin-right:8px">I agree to be contacted about this enquiry.</label>
+<button class="btn" type="submit">Prepare enquiry</button>
+</form>
+<div id="message" class="notice" hidden></div>
+<p class="fine">Demo only: this form does not send or store data. It prepares a message for you to copy. Do not enter a PIN, OTP, password, national ID number or bank login.</p>
+</section>
+</main>
+<footer><strong>HaloPesa Loans – Demonstration</strong><br><span class="fine">Independent demo website. Not affiliated with, endorsed by, or operated by the official HaloPesa brand or its operator. No loans are issued through this demo.</span></footer>
+<script>
+const amount=document.getElementById('amount'),rate=document.getElementById('rate'),months=document.getElementById('months');
+const money=n=>'TZS '+new Intl.NumberFormat('en-TZ',{maximumFractionDigits:0}).format(n);
+function calc(){let p=Math.max(0,Number(amount.value)||0),r=Math.max(0,Number(rate.value)||0)/1200,n=Number(months.value);let m=r===0?p/n:p*r/(1-Math.pow(1+r,-n));document.getElementById('monthly').textContent=money(m);document.getElementById('total').textContent='Estimated total repayment: '+money(m*n)}
+[amount,rate,months].forEach(x=>x.addEventListener('input',calc));calc();
+document.getElementById('application').addEventListener('submit',e=>{e.preventDefault();let d=new FormData(e.target);let msg=['Loan enquiry (demo)','Name: '+d.get('name'),'Phone: '+d.get('phone'),'Amount: '+money(Number(d.get('requested'))),'Purpose: '+d.get('purpose'),'Preferred period: '+d.get('period')].join('\\n');let box=document.getElementById('message');box.hidden=false;box.textContent='Your enquiry has been prepared but NOT sent or saved. Copy this message and send it only through a verified, official contact channel:\\n\\n'+msg;if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(msg).catch(()=>{})});
+</script>
+</body></html>
